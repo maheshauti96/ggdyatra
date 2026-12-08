@@ -1,0 +1,9 @@
+# macOS / OS metadata
+.DS_Store
+._*
+Thumbs.db
+
+# Editor & logs
+.vscode/
+.idea/
+*.log
