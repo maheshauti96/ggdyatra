@@ -12,44 +12,23 @@
   let lastSubmission = null;
 
   /* ------------------------------------------------------------------------
-     0. DARSHAN CURTAIN OPENING EFFECT
+     0. OPENING INTRO HANDOFF (HANDLED BY THREE.JS temple-doors-3d.js)
      ------------------------------------------------------------------------ */
   function initDarshanIntro() {
-    const curtain = document.getElementById("darshan-curtain");
-    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const directHashJump = Boolean(window.location.hash && window.location.hash !== "#top");
-
-    const finishImmediately = () => {
-      document.body.classList.remove("has-intro");
+    // Safety fallback: if WebGL module fails to load within 4.5s, reveal page cleanly
+    const overlay = document.getElementById("temple-doors-overlay");
+    if (!overlay) {
+      document.body.classList.remove("has-intro", "doors-active");
       document.body.classList.add("is-revealed");
-      if (curtain) curtain.classList.add("is-done");
-    };
-
-    if (!curtain || reducedMotion || directHashJump) {
-      finishImmediately();
       return;
     }
-
-    let opened = false;
-    const triggerOpen = () => {
-      if (opened) return;
-      opened = true;
-      curtain.classList.add("is-opening");
-      document.body.classList.add("is-revealed");
-      setTimeout(() => {
-        curtain.classList.add("is-done");
-        document.body.classList.remove("has-intro");
-      }, 980);
-    };
-
-    // Part the sanctum curtains automatically after a brief devotional lotus bloom
-    const timer = setTimeout(triggerOpen, 900);
-
-    // Allow tapping anywhere to open immediately
-    curtain.addEventListener("click", () => {
-      clearTimeout(timer);
-      triggerOpen();
-    });
+    setTimeout(() => {
+      if (!window.replayTempleDoors && !document.body.classList.contains("is-revealed")) {
+        document.body.classList.remove("has-intro", "doors-active");
+        document.body.classList.add("is-revealed");
+        overlay.hidden = true;
+      }
+    }, 4500);
   }
 
   /* ------------------------------------------------------------------------

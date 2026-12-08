@@ -36,12 +36,14 @@
   --shadow-md: 0 12px 32px rgba(48, 22, 16, 0.09);
   --shadow-lg: 0 22px 54px rgba(38, 16, 12, 0.15);
 
-  /* Unified Typography System
-     - Cinzel: Regal Display, Hero Title, Section Headings & Temple Titles
-     - Lora: Warm Devotional Stories, Quotes & Subtitles
+  /* Royal Temple Typography System
+     - Cinzel Decorative: Grand Ornate "GGD VOICE" Brand Emblem
+     - Cinzel: Monumental Sculpted Titles, Section Headings & Temple Names
+     - Cormorant Garamond: Rich Devotional Prose, Quotes & Secondary Subtitles
      - Plus Jakarta Sans: Clean UI Labels, Dates, Numerals (₹5,000/-) & Forms */
+  --font-ornate: "Cinzel Decorative", "Cinzel", Georgia, serif;
   --font-display: "Cinzel", Georgia, "Times New Roman", serif;
-  --font-prose: "Lora", Georgia, "Times New Roman", serif;
+  --font-prose: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Layout Tokens */
@@ -172,16 +174,58 @@ code {
 }
 
 .btn-gold {
-  background: linear-gradient(135deg, #d79e3b 0%, #f0cb78 52%, #c98d29 100%);
-  color: #2c140e;
+  background: linear-gradient(180deg, #fae094 0%, #e4ae44 48%, #c1831f 100%);
+  color: #2c100a;
   font-weight: 700;
-  box-shadow: 0 10px 28px rgba(24, 9, 6, 0.38);
+  letter-spacing: 0.03em;
+  border-color: rgba(255, 244, 206, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 232, 0.72),
+    0 10px 28px rgba(24, 9, 6, 0.44),
+    0 0 24px rgba(236, 184, 72, 0.25);
 }
 
 .btn-gold:hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-  box-shadow: 0 14px 32px rgba(24, 9, 6, 0.45);
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 238, 0.85),
+    0 14px 34px rgba(24, 9, 6, 0.5),
+    0 0 32px rgba(242, 195, 86, 0.38);
+}
+
+.btn-royal-cta {
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 1.02rem 2.15rem;
+}
+
+.btn-royal-cta::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: -65%;
+  width: 44%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 252, 236, 0.52) 50%,
+    transparent 100%
+  );
+  transform: skewX(-24deg);
+  animation: cta-glint 5.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cta-glint {
+  0%, 62% { left: -65%; opacity: 0; }
+  72% { opacity: 1; }
+  100% { left: 135%; opacity: 0; }
 }
 
 .btn-outline-light {
@@ -218,132 +262,98 @@ code {
 }
 
 /* ==========================================================================
-   DARSHAN CURTAIN OPENING EFFECT
+   THREE.JS 3D GOLDEN TEMPLE DOORS & FLAMING TORCHES OVERLAY
    ========================================================================== */
-.darshan-curtain {
+body.doors-active {
+  overflow: hidden;
+}
+
+.temple-doors-overlay {
   position: fixed;
   inset: 0;
   z-index: 400;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   cursor: pointer;
-  overflow: hidden;
+  transition: opacity 0.55s ease;
+  background: transparent;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.darshan-curtain.is-done {
-  display: none;
-}
-
-.curtain-panel {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50.5%;
-  background:
-    radial-gradient(circle at 50% 45%, rgba(194, 135, 39, 0.2) 0%, transparent 60%),
-    linear-gradient(160deg, #5a1312 0%, #3a0b0b 65%, #2a0707 100%);
-  transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-.curtain-left {
-  left: 0;
-  border-right: 1px solid rgba(236, 203, 126, 0.45);
-}
-
-.curtain-right {
-  right: 0;
-  border-left: 1px solid rgba(236, 203, 126, 0.45);
-}
-
-.darshan-curtain.is-opening {
+.temple-doors-overlay.is-done {
+  display: none !important;
   pointer-events: none;
 }
 
-.darshan-curtain.is-opening .curtain-left {
-  transform: translateX(-102%);
-}
-
-.darshan-curtain.is-opening .curtain-right {
-  transform: translateX(102%);
-}
-
-.curtain-center {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding: 1.5rem;
-  transition: opacity 0.42s ease, transform 0.42s ease;
-}
-
-.darshan-curtain.is-opening .curtain-center {
-  opacity: 0;
-  transform: scale(1.05) translateY(-10px);
-}
-
-.curtain-logo-ring {
-  width: 96px;
-  height: 96px;
-  margin: 0 auto 1rem;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 2.5px solid var(--gold-soft);
-  box-shadow:
-    0 0 0 6px rgba(236, 203, 126, 0.16),
-    0 0 32px rgba(236, 203, 126, 0.42);
-  background: #ffffff;
-  animation: curtain-bloom 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.curtain-logo-ring img {
+.temple-doors-canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transform: scale(1.06);
 }
 
-.curtain-sub {
+.doors-skip-btn {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  z-index: 410;
+  padding: 0.48rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(236, 203, 126, 0.48);
+  background: rgba(24, 8, 5, 0.62);
+  backdrop-filter: blur(8px);
+  color: var(--gold-soft);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.doors-skip-btn:hover {
+  background: rgba(107, 26, 25, 0.85);
+  border-color: var(--gold-soft);
+  color: #ffffff;
+}
+
+.doors-skip-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.doors-hint {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin-inline: auto;
+  z-index: 410;
+  padding: 0.45rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(236, 203, 126, 0.42);
+  background: rgba(20, 7, 4, 0.58);
+  backdrop-filter: blur(8px);
+  color: var(--gold-soft);
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 248, 235, 0.82);
-  margin-bottom: 0.35rem;
-  animation: fade-rise 0.65s ease 0.12s both;
+  pointer-events: none;
+  transition: opacity 0.32s ease, transform 0.32s ease, visibility 0.32s ease;
+  animation: hint-glow 2.2s ease-in-out infinite;
 }
 
-.curtain-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.3rem, 3.6vw, 2rem);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--gold-soft);
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
-  animation: fade-rise 0.65s ease 0.22s both;
+.doors-hint.is-hidden {
+  animation: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
 }
 
-@keyframes curtain-bloom {
-  0% {
-    opacity: 0;
-    transform: scale(0.76);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes fade-rise {
-  0% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes hint-glow {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
 }
 
 /* ==========================================================================
@@ -402,10 +412,10 @@ code {
 }
 
 .fnav-title {
-  font-family: var(--font-display);
+  font-family: var(--font-ornate);
   font-size: 0.86rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--kumkum);
   white-space: nowrap;
 }
@@ -488,27 +498,39 @@ body.is-revealed .hero-img {
   transform: scale(1.01);
 }
 
-/* Rich cinematic scrim with strong centered legibility and open sunlit edges */
+/* Rich cinematic scrim with warm sanctum depth and crisp royal gold legibility */
 .hero-scrim-cover {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 48%, rgba(34, 9, 8, 0.56) 0%, rgba(28, 7, 7, 0.72) 86%),
+    radial-gradient(ellipse at 50% 44%, rgba(30, 8, 7, 0.48) 0%, rgba(20, 5, 5, 0.78) 86%),
     linear-gradient(
       180deg,
-      rgba(36, 9, 9, 0.62) 0%,
-      rgba(36, 9, 9, 0.38) 46%,
-      rgba(38, 10, 10, 0.56) 78%,
-      rgba(44, 11, 10, 0.88) 100%
+      rgba(26, 6, 6, 0.68) 0%,
+      rgba(32, 9, 8, 0.38) 44%,
+      rgba(32, 8, 8, 0.58) 76%,
+      rgba(38, 9, 8, 0.9) 100%
     );
 }
 
-/* Floating Golden Light Motes */
+/* Live Three.js Sanctuary WebGL Atmosphere Layer (God Rays + Mandala Halo + 3D Bokeh Embers) */
+.sanctuary-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: screen;
+}
+
+/* Subtle CSS fallback motes kept soft beneath Three.js particles */
 .hero-motes {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  opacity: 0.25;
 }
 
 .hero-motes span {
@@ -558,21 +580,23 @@ body.is-revealed .hero-img {
   max-width: 920px;
 }
 
-/* Integrated Centered GGD Logo — sits seamlessly above title, zero detached gap */
+/* Integrated Centered GGD Logo — crowned by the live Three.js sacred golden mandala halo */
 .cover-logo-wrap {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 86px;
-  height: 86px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2.5px solid var(--gold-soft);
+  border: 2.5px solid #f7dc96;
   background: #ffffff;
   box-shadow:
-    0 0 0 5px rgba(236, 203, 126, 0.18),
-    0 12px 32px rgba(18, 4, 4, 0.48);
-  margin-bottom: 1.35rem;
+    0 0 0 2px rgba(255, 244, 212, 0.35),
+    0 0 0 6px rgba(218, 162, 54, 0.26),
+    0 0 42px rgba(242, 188, 72, 0.42),
+    0 14px 36px rgba(18, 4, 4, 0.6);
+  margin-bottom: 1.15rem;
 }
 
 .cover-logo-wrap img {
@@ -582,44 +606,134 @@ body.is-revealed .hero-img {
   transform: scale(1.06);
 }
 
-/* Eyebrow in matching Cinzel serif so logo, eyebrow, and title share one cohesive voice */
-.cover-eyebrow {
-  font-family: var(--font-display);
-  font-size: clamp(0.82rem, 2.2vw, 1.05rem);
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--gold-soft);
-  text-shadow: 0 2px 14px rgba(16, 4, 3, 0.8);
-  margin-bottom: 0.7rem;
+/* Two-Tier Royal Brand Lockup: Bigger Ornate "GGD VOICE" + Refined Secondary "Alumni Yatra 2027" */
+.cover-brand-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  margin-bottom: 0.95rem;
 }
 
+.cover-brand-primary {
+  font-family: var(--font-ornate);
+  font-size: clamp(1.68rem, 4.1vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: linear-gradient(
+    180deg,
+    #fff9e2 0%,
+    #fae092 34%,
+    #e0a437 66%,
+    #b67518 88%,
+    #f5d57d 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 2px 0 rgba(48, 15, 6, 0.94))
+    drop-shadow(0 6px 20px rgba(16, 4, 3, 0.85))
+    drop-shadow(0 0 26px rgba(242, 188, 68, 0.32));
+}
+
+.cover-brand-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.62rem;
+  font-family: var(--font-prose);
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.2vw, 1.38rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #f6e2b4;
+  text-shadow:
+    0 2px 14px rgba(16, 4, 3, 0.92),
+    0 0 18px rgba(236, 188, 84, 0.26);
+}
+
+.brand-rule {
+  display: inline-block;
+  width: clamp(24px, 5vw, 56px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(240, 202, 118, 0.78), transparent);
+}
+
+.brand-diamond {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: #f4d284;
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgba(244, 210, 132, 0.7);
+  flex-shrink: 0;
+}
+
+/* Sculpted 24K Gold-Ivory Monumental Main Title with Living Specular Sheen */
 .hero-cover-title {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 5.8vw, 4.25rem);
+  font-size: clamp(1.76rem, 5.4vw, 4.2rem);
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: 0.05em;
+  line-height: 1.09;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #fffdf7;
-  text-shadow:
-    0 4px 28px rgba(20, 5, 4, 0.7),
-    0 1px 0 rgba(194, 135, 39, 0.55);
-  margin-bottom: 1.35rem;
+  background: linear-gradient(
+    112deg,
+    #fffdf6 0%,
+    #f9e2a6 20%,
+    #ffffff 33%,
+    #f1c768 49%,
+    #c88824 65%,
+    #fff5d8 80%,
+    #ecc264 100%
+  );
+  background-size: 230% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 3px 0 rgba(44, 12, 6, 0.96))
+    drop-shadow(0 10px 28px rgba(14, 3, 3, 0.9))
+    drop-shadow(0 0 30px rgba(235, 178, 62, 0.24));
+  animation: royal-gold-sheen 8s ease-in-out infinite;
+  margin-bottom: 1.4rem;
 }
 
-/* Elegant Editorial Date Lockup (distinct from button pill!) */
+.hero-cover-title .title-line {
+  display: block;
+}
+
+@keyframes royal-gold-sheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Ornate Beveled Temple-Gold Date Plaque */
 .cover-date-lockup {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.85rem;
-  padding: 0.58rem 1.45rem;
-  border-top: 1px solid rgba(236, 203, 126, 0.6);
-  border-bottom: 1px solid rgba(236, 203, 126, 0.6);
-  background: rgba(32, 8, 8, 0.42);
-  backdrop-filter: blur(8px);
-  margin-bottom: 2rem;
+  padding: 0.66rem 1.7rem;
+  border-top: 1.5px solid rgba(242, 206, 124, 0.78);
+  border-bottom: 1.5px solid rgba(242, 206, 124, 0.78);
+  background: linear-gradient(
+    90deg,
+    rgba(38, 10, 8, 0.25) 0%,
+    rgba(56, 15, 12, 0.72) 22%,
+    rgba(56, 15, 12, 0.72) 78%,
+    rgba(38, 10, 8, 0.25) 100%
+  );
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 192, 0.25),
+    inset 0 -1px 0 rgba(255, 240, 192, 0.25),
+    0 12px 32px rgba(16, 4, 4, 0.55);
+  margin-bottom: 1.9rem;
 }
 
 .cover-date-dot {
@@ -627,17 +741,19 @@ body.is-revealed .hero-img {
   height: 6px;
   border-radius: 1px;
   transform: rotate(45deg);
-  background: var(--gold-soft);
+  background: linear-gradient(135deg, #fff3cc, #d99b32);
+  box-shadow: 0 0 10px rgba(244, 204, 114, 0.75);
   flex-shrink: 0;
 }
 
 .cover-date-text {
   font-family: var(--font-display);
-  font-size: clamp(0.84rem, 2.2vw, 1.08rem);
+  font-size: clamp(0.84rem, 2.15vw, 1.08rem);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #fffdf8;
+  color: #fdf2d4;
+  text-shadow: 0 2px 12px rgba(16, 4, 3, 0.85);
 }
 
 /* Staggered Entrance Choreography */
@@ -847,21 +963,36 @@ body.is-revealed .anim-6 { animation-delay: 0.86s; }
 }
 
 .section-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
   font-family: var(--font-display);
   font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-weight: 700;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--kumkum);
-  margin-bottom: 0.5rem;
+  color: var(--gold-deep);
+  margin-bottom: 0.55rem;
+}
+
+.section-kicker::before,
+.section-kicker::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-size: clamp(1.82rem, 3.8vw, 2.65rem);
   font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--ink);
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #430d0c 0%, #7d1d1b 40%, #9c6216 74%, #4f1210 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   margin-bottom: 0.85rem;
 }
 
@@ -874,7 +1005,7 @@ body.is-revealed .anim-6 { animation-delay: 0.86s; }
 }
 
 .sacred-divider span {
-  width: 72px;
+  width: 78px;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
@@ -883,13 +1014,14 @@ body.is-revealed .anim-6 { animation-delay: 0.86s; }
   width: 28px;
   height: 28px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgba(107, 26, 25, 0.14));
+  filter: drop-shadow(0 2px 4px rgba(107, 26, 25, 0.18));
 }
 
 .section-lead {
   font-family: var(--font-prose);
-  font-size: 1.02rem;
-  line-height: 1.7;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.62;
   color: var(--ink-secondary);
 }
 
@@ -962,29 +1094,45 @@ body.is-revealed .anim-6 { animation-delay: 0.86s; }
 }
 
 .scripture-quote {
+  position: relative;
   max-width: 760px;
   margin: 0 auto;
-  padding: 1.45rem 1.75rem;
+  padding: 1.65rem 2rem;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #fffdf9 0%, #f7ebd4 100%);
+  background: linear-gradient(135deg, #fffdf9 0%, #f6e8cc 100%);
   border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-sm);
   text-align: center;
 }
 
-.scripture-quote p {
+.scripture-quote::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.35rem;
+  left: 1.25rem;
   font-family: var(--font-prose);
-  font-size: 1.06rem;
+  font-size: 4.5rem;
+  line-height: 1;
+  color: rgba(194, 135, 39, 0.24);
+  pointer-events: none;
+}
+
+.scripture-quote p {
+  position: relative;
+  font-family: var(--font-prose);
+  font-size: 1.24rem;
   font-style: italic;
+  font-weight: 500;
   color: var(--ink);
-  line-height: 1.65;
-  margin-bottom: 0.5rem;
+  line-height: 1.58;
+  margin-bottom: 0.55rem;
 }
 
 .scripture-quote footer {
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   color: var(--kumkum);
 }
 
@@ -1101,9 +1249,10 @@ body.is-revealed .anim-6 { animation-delay: 0.86s; }
 
 .gratitude-card p {
   font-family: var(--font-prose);
-  font-size: 1.05rem;
+  font-size: 1.22rem;
   font-style: italic;
-  line-height: 1.68;
+  font-weight: 500;
+  line-height: 1.62;
   color: var(--ink);
   margin-bottom: 0.7rem;
 }
@@ -1413,24 +1562,30 @@ body.is-revealed .anim-6 { animation-delay: 0.86s; }
 
 .place-body h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.32rem, 2.4vw, 1.65rem);
-  color: var(--kumkum);
+  font-size: clamp(1.36rem, 2.5vw, 1.74rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: linear-gradient(135deg, #4b0f0e 0%, #801f1c 50%, #9b6015 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   margin-bottom: 0.25rem;
 }
 
 .place-subtitle {
   font-family: var(--font-prose);
   font-style: italic;
-  font-size: 1rem;
-  font-weight: 500;
+  font-size: 1.2rem;
+  font-weight: 600;
   color: var(--gold-deep);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.8rem;
 }
 
 .place-overview {
   font-family: var(--font-prose);
-  font-size: 0.96rem;
-  line-height: 1.72;
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.66;
   color: var(--ink-secondary);
   margin-bottom: 1rem;
 }
@@ -1467,8 +1622,9 @@ body.is-revealed .anim-6 { animation-delay: 0.86s; }
 
 .story-box p {
   font-family: var(--font-prose);
-  font-size: 0.9rem;
-  line-height: 1.65;
+  font-size: 1.06rem;
+  font-weight: 500;
+  line-height: 1.62;
   color: var(--ink-secondary);
 }
 
@@ -2535,7 +2691,7 @@ body.is-revealed .anim-6 { animation-delay: 0.86s; }
 
 .contact-card h3 {
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: clamp(0.95rem, 1.35vw, 1.05rem);
   color: var(--kumkum);
 }
 
@@ -2573,15 +2729,30 @@ body.is-revealed .anim-6 { animation-delay: 0.86s; }
 }
 
 /* ==========================================================================
-   FOOTER (CLEAN LOCKUP & NO BROKEN WRAPPING)
+   FOOTER (CLEAN LOCKUP, ROYAL GOLD TYPOGRAPHY & LIVE THREE.JS EMBERS)
    ========================================================================== */
 .site-footer {
-  background: linear-gradient(180deg, var(--kumkum) 0%, var(--kumkum-deep) 100%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #5c1413 0%, #370b0a 100%);
+  border-top: 1.5px solid rgba(236, 203, 126, 0.42);
   color: rgba(255, 248, 236, 0.88);
   padding-top: 3.25rem;
 }
 
+.footer-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+}
+
 .footer-inner {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.25rem;
@@ -2613,9 +2784,13 @@ body.is-revealed .anim-6 { animation-delay: 0.86s; }
 }
 
 .footer-lockup h3 {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  color: #fffdf8;
+  font-family: var(--font-ornate);
+  font-size: 1.24rem;
+  letter-spacing: 0.06em;
+  background: linear-gradient(180deg, #fff8de 0%, #f4cc72 60%, #d49630 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   margin-bottom: 0.15rem;
 }
 
@@ -2637,7 +2812,8 @@ body.is-revealed .anim-6 { animation-delay: 0.86s; }
 .footer-mantra {
   font-family: var(--font-prose);
   font-style: italic;
-  font-size: 0.92rem;
+  font-size: 1.08rem;
+  font-weight: 500;
   color: var(--gold-soft);
   margin-top: 0.75rem;
 }
@@ -2677,7 +2853,9 @@ body.is-revealed .anim-6 { animation-delay: 0.86s; }
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(236, 203, 126, 0.2);
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(236, 203, 126, 0.22);
   padding: 1.15rem 0;
 }
 
@@ -2927,7 +3105,7 @@ body.is-revealed .anim-6 { animation-delay: 0.86s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .darshan-curtain { display: none !important; }
+  .temple-doors-overlay { display: none !important; }
   body.has-intro .hero-anim,
   .reveal {
     opacity: 1 !important;
@@ -2940,6 +3118,8 @@ body.is-revealed .anim-6 { animation-delay: 0.86s; }
     transition: none !important;
   }
   .hero-motes,
+  .hero-cover-title,
+  .btn-royal-cta::after,
   .scroll-cue svg,
   .pulse-badge::before {
     animation: none !important;
