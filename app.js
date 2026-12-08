@@ -42,12 +42,10 @@
 
     setText("hero-dates", CFG.datesDisplay);
     setText("deadline-date-text", CFG.registrationDeadlineDisplay);
-    setText("contribution-note", CFG.contributionNote);
 
     if (CFG.payment) {
       setText("upi-id-display", CFG.payment.upiId);
       setText("upi-account-name", CFG.payment.accountName);
-      setText("payment-instructions", CFG.payment.instructions);
     }
 
     const waUrl = CFG.whatsappGroupUrl || "#";
@@ -522,19 +520,19 @@
       </div>
 
       <div class="form-field">
-        <label for="m-name-${uid}">Full Name (As Per Aadhaar) <span class="req">*</span></label>
+        <label for="m-name-${uid}">Full Name (Per Aadhaar) <span class="req">*</span></label>
         <input
           type="text"
           id="m-name-${uid}"
           data-field="fullName"
-          placeholder="Enter full name exactly as printed on Aadhaar card"
+          placeholder="Full name as on Aadhaar"
           autocomplete="name"
           required
         />
         <span class="field-error" data-err="fullName"></span>
       </div>
 
-      <div class="field-grid two-col" style="margin-top: 0.9rem;">
+      <div class="field-grid two-col member-field-row">
         <div class="form-field">
           <label for="m-age-${uid}">Age <span class="req">*</span></label>
           <input
@@ -544,7 +542,7 @@
             min="1"
             max="105"
             inputmode="numeric"
-            placeholder="Age in years"
+            placeholder="Age"
             required
           />
           <span class="field-error" data-err="age"></span>
@@ -553,7 +551,7 @@
         <div class="form-field">
           <label for="m-gender-${uid}">Gender <span class="req">*</span></label>
           <select id="m-gender-${uid}" data-field="gender" required>
-            <option value="">Select gender</option>
+            <option value="">Select</option>
             <option value="Male">Male</option>
             <option value="Female">Female</option>
             <option value="Other">Other</option>
@@ -562,9 +560,9 @@
         </div>
       </div>
 
-      <div class="field-grid two-col" style="margin-top: 0.95rem;">
+      <div class="field-grid two-col member-field-row">
         <div class="form-field">
-          <label for="m-aadhaar-${uid}">12-Digit Aadhaar Number <span class="req">*</span></label>
+          <label for="m-aadhaar-${uid}">12-Digit Aadhaar <span class="req">*</span></label>
           <input
             type="text"
             id="m-aadhaar-${uid}"
@@ -574,25 +572,24 @@
             placeholder="XXXX XXXX XXXX"
             required
           />
-          <span class="field-hint">12 digits required for TTD Special Entry Darshan</span>
           <span class="field-error" data-err="aadhaar"></span>
         </div>
 
         <div class="form-field">
-          <label for="m-mobile-${uid}">Devotee Mobile <span class="req">*</span></label>
+          <label for="m-mobile-${uid}">Mobile <span class="req">*</span></label>
           <input
             type="tel"
             id="m-mobile-${uid}"
             data-field="mobile"
             inputmode="numeric"
             maxlength="10"
-            placeholder="10-digit mobile number"
+            placeholder="10-digit mobile"
             value="${escapeAttr(primaryMobile)}"
             required
           />
           <label class="same-mobile-toggle">
             <input type="checkbox" data-same-mobile checked />
-            <span>Same as primary WhatsApp mobile</span>
+            <span>Same as WhatsApp mobile</span>
           </label>
           <span class="field-error" data-err="mobile"></span>
         </div>
@@ -614,11 +611,11 @@
       if (sameMobileCb.checked) {
         mobileInput.value = pm;
         mobileInput.readOnly = true;
-        mobileInput.style.backgroundColor = "#f7f2e8";
+        mobileInput.classList.add("is-readonly");
         clearMemberError(card, "mobile");
       } else {
         mobileInput.readOnly = false;
-        mobileInput.style.backgroundColor = "#ffffff";
+        mobileInput.classList.remove("is-readonly");
       }
     };
 
@@ -675,7 +672,7 @@
       const titleEl = card.querySelector(".member-card-title");
       if (titleEl) {
         titleEl.textContent =
-          index === 0 ? "Yatri 1 — Primary Devotee / Alumnus" : `Yatri ${index + 1} — Family Member`;
+          index === 0 ? "Yatri 1 — Primary Devotee" : `Yatri ${index + 1} — Family Member`;
       }
     });
 
@@ -981,8 +978,8 @@
     if (modeMsg) {
       modeMsg.innerHTML =
         mode === "live"
-          ? "Your family&rsquo;s details have been saved to the <strong>GGD Yatra 2027 Master Sheet</strong>. Please join the WhatsApp group below for advance confirmation &amp; TTD updates."
-          : "<strong>Preview Mode Test Successful!</strong> Your validation, ₹5,000/person advance calculation &amp; receipt flow work cleanly. Download the CSV copy below, or connect your Google Sheet URL in <code>config.js</code> to go live.";
+          ? "Saved to the <strong>GGD Yatra 2027 Master Sheet</strong>. Join the WhatsApp group below for TTD &amp; advance updates."
+          : "<strong>Preview Mode Successful!</strong> Download your CSV receipt below, or add your Google Sheet URL in <code>config.js</code> to go live.";
     }
 
     if (tbody) {
