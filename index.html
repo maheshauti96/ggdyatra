@@ -3,186 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GGD Yatra 2027 — Tirupati and Kanchipuram Yatra | Giri Govardhan Dham</title>
+  <title>GGD Yatra 2027 — Tirupati Kanchipuram Yatra | Giri Govardhan Dham</title>
   <meta
     name="description"
-    content="Announcing Tirupati and Kanchipuram Yatra (28th Feb to 5th Mar 2027) for GGD Alumni and Families — Registrations Started! ₹5,000/- Advance per person. First 10 Families get a Special Gift!"
+    content="GGD Voice Alumni Yatra 2027 — Tirupati Kanchipuram Yatra (28th Feb to 5th March 2027) for GGD Alumni and Families. Registrations started with ₹5,000/- advance per person."
   />
-  <meta name="theme-color" content="#6F1D1B" />
+  <meta name="theme-color" content="#6B1A19" />
 
   <!-- Open Graph / WhatsApp Link Preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="GGD Yatra 2027 — Tirupati and Kanchipuram Yatra" />
+  <meta property="og:title" content="GGD Voice Alumni Yatra 2027 — Tirupati Kanchipuram Yatra" />
   <meta
     property="og:description"
-    content="28th Feb – 5th Mar 2027 • Registrations Started (₹5,000/- Advance per person) • First 10 Families get a Special Gift! Organized by GGD VOICE Alumni Yatra Department."
+    content="From 28th Feb to 5th March 2027 • 7 Sacred Temples across Tirupati &amp; Kanchipuram • ₹5,000/- Advance per person • First 10 Families get a Special Gift!"
   />
   <meta property="og:image" content="assets/images/yatra-poster.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GGD Yatra 2027 — Tirupati and Kanchipuram Yatra" />
+  <meta name="twitter:title" content="GGD Voice Alumni Yatra 2027 — Tirupati Kanchipuram Yatra" />
   <meta
     name="twitter:description"
-    content="A Divine Yatra with our GGD Voice Family • 28th Feb to 5th Mar 2027 • Registrations Started!"
+    content="From 28th Feb to 5th March 2027 • Organized by GGD VOICE Alumni Yatra Department."
   />
   <meta name="twitter:image" content="assets/images/yatra-poster.jpg" />
 
   <link rel="icon" type="image/png" href="assets/images/icon-lotus.png" />
 
-  <!-- Google Fonts: Sacred Editorial Serif + Clean Mobile Sans -->
+  <!-- Unified Google Fonts: Cinzel (Display) + Lora (Devotional Prose) + Plus Jakarta Sans (UI & Numerals) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
-<body>
-  <!-- Top Reading Progress Bar (inspired by 2026 GGD Yatra site) -->
-  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
-
-  <!-- ====================================================================== -->
-  <!-- TOP NAVIGATION (SINGLE UNIFIED HEADER)                                 -->
-  <!-- ====================================================================== -->
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="GGD Yatra Home">
-        <span class="brand-crest">
-          <img src="assets/images/logo-ggd.jpg" alt="Giri Govardhan Dham Crest" />
-        </span>
-        <span class="brand-text">
-          <span class="brand-title">GGD Yatra</span>
-          <span class="brand-sub">Giri Govardhan Dham</span>
-        </span>
-      </a>
-
-      <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="#contents">Contents</a>
-        <a href="#guides">Guides</a>
-        <a href="#itinerary">Itinerary</a>
-        <a href="#tirupati-temples">Tirupati</a>
-        <a href="#kanchipuram-temples">Kanchipuram</a>
-        <a href="#guidelines">Guidelines</a>
-        <button type="button" class="nav-link-btn" data-open-modal="coordinators">
-          Contacts &amp; Seva
-        </button>
-      </nav>
-
-      <div class="header-actions">
-        <a href="#register" class="btn btn-primary btn-sm">Register Now</a>
-        <button
-          type="button"
-          class="mobile-menu-btn"
-          id="mobile-menu-btn"
-          aria-label="Open menu"
-          aria-expanded="false"
-          aria-controls="mobile-drawer"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+<body class="has-intro">
+  <!-- Darshan Curtain Opening Effect (parts smoothly on page open) -->
+  <div class="darshan-curtain" id="darshan-curtain" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-center">
+      <div class="curtain-logo-ring">
+        <img src="assets/images/logo-ggd.jpg" alt="" />
       </div>
+      <p class="curtain-sub">GGD Voice Alumni Yatra 2027</p>
+      <p class="curtain-title">Tirupati Kanchipuram Yatra</p>
+    </div>
+  </div>
+
+  <!-- Sleek Floating Scrolled Nav Pill (Hidden on First Screen Cover — Glides in on Scroll) -->
+  <nav class="floating-nav" id="floating-nav" aria-label="Quick Navigation">
+    <a href="#top" class="fnav-brand" aria-label="Back to Top">
+      <span class="fnav-crest">
+        <img src="assets/images/logo-ggd.jpg" alt="GGD Logo" />
+      </span>
+      <span class="fnav-title">GGD Yatra</span>
+    </a>
+
+    <div class="fnav-links">
+      <a href="#contents">Contents</a>
+      <a href="#guides">Guides</a>
+      <a href="#itinerary">Schedule</a>
+      <a href="#tirupati-temples">Tirupati</a>
+      <a href="#kanchipuram-temples">Kanchipuram</a>
+      <a href="#guidelines">Guidelines</a>
+      <button type="button" data-open-modal="coordinators">Contacts</button>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-drawer" id="mobile-drawer" hidden>
-      <div class="container mobile-drawer-inner">
-        <a href="#contents" class="mobile-nav-link">Table of Contents</a>
-        <a href="#guides" class="mobile-nav-link">Our Spiritual Guides</a>
-        <a href="#itinerary" class="mobile-nav-link">6-Day Tentative Schedule</a>
-        <a href="#tirupati-temples" class="mobile-nav-link">Tirupati Temples (3 Places)</a>
-        <a href="#kanchipuram-temples" class="mobile-nav-link">Kanchipuram Temples (4 Places)</a>
-        <a href="#dates" class="mobile-nav-link">Advance Fee &amp; Deadlines</a>
-        <a href="#guidelines" class="mobile-nav-link">Yatra Guidelines (Do&rsquo;s &amp; Don&rsquo;ts)</a>
-        <a href="#contacts" class="mobile-nav-link">Important Contacts</a>
-        <button
-          type="button"
-          class="mobile-nav-link mobile-nav-btn"
-          data-open-modal="poster"
-        >
-          View Official Yatra Poster
-        </button>
-        <a href="#register" class="btn btn-primary btn-block mobile-nav-cta">
-          Register Now (₹5,000 Advance / Person)
-        </a>
-      </div>
-    </div>
-  </header>
+    <a href="#contents" class="fnav-mobile-contents">Contents</a>
+    <a href="#register" class="btn btn-primary fnav-cta">Register</a>
+  </nav>
 
   <main id="top">
     <!-- ==================================================================== -->
-    <!-- HERO SECTION (MATCHING OFFICIAL POSTER)                              -->
+    <!-- FULL-SCREEN MINIMAL COVER HERO (INTEGRATED CENTERED LOGO)            -->
     <!-- ==================================================================== -->
-    <section class="hero">
+    <section class="hero-cover">
       <div class="hero-media" aria-hidden="true">
         <img
           src="assets/images/hero-tirumala.jpg?v=5"
           alt="Sri Venkateswara Swamy Temple at Tirumala with white Mahadwaram Gopuram, golden Ananda Nilayam Vimana, and Saptagiri hills"
           class="hero-img"
         />
-        <div class="hero-scrim"></div>
+        <div class="hero-scrim-cover"></div>
+        <div class="hero-motes">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
       </div>
 
-      <div class="container hero-content">
-        <div class="hero-invocation-row">
-          <img src="assets/images/icon-lotus.png" alt="" class="invocation-lotus" aria-hidden="true" />
-          <span class="invocation-sanskrit">हरे कृष्ण</span>
-          <img src="assets/images/icon-lotus.png" alt="" class="invocation-lotus" aria-hidden="true" />
+      <div class="container hero-cover-content">
+        <div class="cover-logo-wrap hero-anim anim-1">
+          <img src="assets/images/logo-ggd.jpg" alt="Giri Govardhan Dham Logo" />
         </div>
 
-        <h1 class="hero-title">Tirupati and Kanchipuram Yatra</h1>
-        <p class="hero-subtitle">
-          Join our GGD Voice family for a 6-day sacred pilgrimage covering <strong>7 revered
-          temples</strong> across Tirumala, Tirupati, and Kanchipuram &mdash; filled with darshan,
-          devotee sanga, kirtan, and pure sattvic Krishna Prasadam.
+        <p class="cover-eyebrow hero-anim anim-2">
+          GGD Voice Alumni Yatra 2027
         </p>
 
-        <div class="hero-meta-strip" role="list" aria-label="Yatra key highlights">
-          <div class="meta-pill" role="listitem">
-            <span class="meta-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <rect x="3" y="4" width="18" height="18" rx="3" />
-                <path d="M16 2v4M8 2v4M3 10h18" />
-              </svg>
-            </span>
-            <div>
-              <span class="meta-label">Yatra Dates (Approx.)</span>
-              <strong id="hero-dates">28th Feb – 5th Mar 2027</strong>
-            </div>
-          </div>
+        <h1 class="hero-cover-title hero-anim anim-3">
+          Tirupati Kanchipuram Yatra
+        </h1>
 
-          <div class="meta-pill" role="listitem">
-            <span class="meta-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M6 4h12M6 8h12M14.5 8c0 3.5-2.5 5-6 5l6.5 7" />
-              </svg>
-            </span>
-            <div>
-              <span class="meta-label">Registration Advance</span>
-              <strong>₹5,000/- per person</strong>
-            </div>
-          </div>
-
-          <div class="meta-pill meta-pill-gift" role="listitem">
-            <span class="meta-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <rect x="3" y="8" width="18" height="4" rx="1" />
-                <path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
-                <path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" />
-              </svg>
-            </span>
-            <div>
-              <span class="meta-label">Early-Bird Blessing</span>
-              <strong>First 10 Families Get a Special Gift!</strong>
-            </div>
-          </div>
+        <div class="cover-date-lockup hero-anim anim-4">
+          <span class="cover-date-dot" aria-hidden="true"></span>
+          <span class="cover-date-text">From 28th Feb to 5th March 2027</span>
+          <span class="cover-date-dot" aria-hidden="true"></span>
         </div>
 
-        <div class="hero-cta-group">
+        <div class="hero-anim anim-5">
           <a href="#register" class="btn btn-gold btn-lg">
-            Register Now (₹5,000 Advance)
+            Register Now
             <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
               <path
                 fill-rule="evenodd"
@@ -191,53 +123,60 @@
               />
             </svg>
           </a>
-          <a href="#tirupati-temples" class="btn btn-outline-light btn-lg">Explore 7 Temples</a>
-          <button type="button" class="btn btn-outline-light btn-lg" data-open-modal="poster">
-            View Official Poster
-          </button>
         </div>
       </div>
 
-      <!-- Urgent Registration Started + Countdown Strip -->
-      <div class="countdown-banner">
-        <div class="container countdown-inner">
-          <div class="countdown-copy">
-            <span class="pulse-badge">Registrations Started! Hurry Up!</span>
-            <p>
-              <strong>Data Freeze: <span id="deadline-date-text">December 10, 2026</span></strong> &mdash;
-              Confirm your family with <em>₹5,000/- advance per person</em> &amp; Aadhaar details.
-              <strong>First 10 families receive a Special Gift!</strong>
-            </p>
-          </div>
-          <div class="countdown-timer" id="countdown-timer" aria-live="polite">
-            <div class="timer-unit">
-              <span class="timer-val" id="cd-days">00</span>
-              <span class="timer-lbl">Days</span>
-            </div>
-            <span class="timer-sep">:</span>
-            <div class="timer-unit">
-              <span class="timer-val" id="cd-hours">00</span>
-              <span class="timer-lbl">Hrs</span>
-            </div>
-            <span class="timer-sep">:</span>
-            <div class="timer-unit">
-              <span class="timer-val" id="cd-mins">00</span>
-              <span class="timer-lbl">Min</span>
-            </div>
-            <span class="timer-sep">:</span>
-            <div class="timer-unit">
-              <span class="timer-val" id="cd-secs">00</span>
-              <span class="timer-lbl">Sec</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <a href="#highlights" class="scroll-cue hero-anim anim-6" aria-label="Scroll down to explore yatra details">
+        <span>Scroll to Explore</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </a>
     </section>
 
     <!-- ==================================================================== -->
-    <!-- TABLE OF CONTENTS (INSPIRED BY 2026 BADRINATH YATRA SITE)            -->
+    <!-- BELOW-FOLD REGISTRATION DEADLINE, SPECIAL GIFT & POSTER STRIP        -->
     <!-- ==================================================================== -->
-    <section class="section section-parchment section-toc" id="contents">
+    <div class="countdown-banner" id="highlights">
+      <div class="container countdown-inner">
+        <div class="countdown-copy">
+          <span class="pulse-badge">Registrations Open &bull; ₹5,000/- Advance / Person</span>
+          <p>
+            <strong>Registration &amp; Aadhaar Deadline: <span id="deadline-date-text">December 10, 2026</span></strong> &mdash;
+            <strong>First 10 families get a Special Gift!</strong> &nbsp;
+            <button type="button" class="inline-poster-btn" data-open-modal="poster">
+              View Official Poster &rarr;
+            </button>
+          </p>
+        </div>
+        <div class="countdown-timer" id="countdown-timer" aria-live="polite">
+          <div class="timer-unit">
+            <span class="timer-val" id="cd-days">00</span>
+            <span class="timer-lbl">Days</span>
+          </div>
+          <span class="timer-sep">:</span>
+          <div class="timer-unit">
+            <span class="timer-val" id="cd-hours">00</span>
+            <span class="timer-lbl">Hrs</span>
+          </div>
+          <span class="timer-sep">:</span>
+          <div class="timer-unit">
+            <span class="timer-val" id="cd-mins">00</span>
+            <span class="timer-lbl">Min</span>
+          </div>
+          <span class="timer-sep">:</span>
+          <div class="timer-unit">
+            <span class="timer-val" id="cd-secs">00</span>
+            <span class="timer-lbl">Sec</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- TABLE OF CONTENTS (UNIFORM 2-COLUMN INDEX)                           -->
+    <!-- ==================================================================== -->
+    <section class="section section-parchment" id="contents">
       <div class="container">
         <div class="section-header reveal">
           <p class="section-kicker">Yatra Handbook &amp; Quick Navigation</p>
@@ -252,64 +191,77 @@
         <nav class="toc-grid reveal" aria-label="Yatra Handbook Table of Contents">
           <a href="#guides" class="toc-item">
             <span class="toc-num">01</span>
-            <span>Our Spiritual Guides</span>
+            <span class="toc-label">Our Spiritual Guides</span>
+            <span class="toc-meta">Blessings</span>
           </a>
           <a href="#itinerary" class="toc-item">
             <span class="toc-num">02</span>
-            <span>6-Day Tentative Schedule</span>
+            <span class="toc-label">6-Day Tentative Schedule</span>
+            <span class="toc-meta">Feb 28 – Mar 5</span>
           </a>
           <a href="#place-venkateswara" class="toc-item">
             <span class="toc-num">03</span>
-            <span>Sri Venkateswara Swamy <em>(Tirumala)</em></span>
+            <span class="toc-label">Sri Venkateswara Swamy</span>
+            <span class="toc-meta">Tirumala</span>
           </a>
           <a href="#place-padmavathi" class="toc-item">
             <span class="toc-num">04</span>
-            <span>Sri Padmavathi Ammavari <em>(Tiruchanur)</em></span>
+            <span class="toc-label">Sri Padmavathi Ammavari</span>
+            <span class="toc-meta">Tiruchanur</span>
           </a>
           <a href="#place-govindaraja" class="toc-item">
             <span class="toc-num">05</span>
-            <span>Sri Govindaraja Swamy <em>(Tirupati)</em></span>
+            <span class="toc-label">Sri Govindaraja Swamy</span>
+            <span class="toc-meta">Tirupati</span>
           </a>
           <a href="#place-varadaraja" class="toc-item">
             <span class="toc-num">06</span>
-            <span>Varadaraja Perumal Temple <em>(Kanchipuram)</em></span>
+            <span class="toc-label">Varadaraja Perumal Temple</span>
+            <span class="toc-meta">Kanchipuram</span>
           </a>
           <a href="#place-kailasanathar" class="toc-item">
             <span class="toc-num">07</span>
-            <span>Kailasanathar Temple <em>(Kanchipuram)</em></span>
+            <span class="toc-label">Kailasanathar Temple</span>
+            <span class="toc-meta">Kanchipuram</span>
           </a>
           <a href="#place-kamakshi" class="toc-item">
             <span class="toc-num">08</span>
-            <span>Sri Kamakshi Amman Temple <em>(Kanchipuram)</em></span>
+            <span class="toc-label">Sri Kamakshi Amman Temple</span>
+            <span class="toc-meta">Kanchipuram</span>
           </a>
           <a href="#place-ekambareswarar" class="toc-item">
             <span class="toc-num">09</span>
-            <span>Ekambareswarar Temple <em>(Kanchipuram)</em></span>
+            <span class="toc-label">Ekambareswarar Temple</span>
+            <span class="toc-meta">Kanchipuram</span>
           </a>
           <a href="#dates" class="toc-item">
             <span class="toc-num">10</span>
-            <span>Advance Fee, Deadlines &amp; Inclusions</span>
+            <span class="toc-label">Advance Fee, Deadlines &amp; Inclusions</span>
+            <span class="toc-meta">₹5,000 / person</span>
           </a>
-          <a href="#register" class="toc-item toc-item-accent">
+          <a href="#register" class="toc-item">
             <span class="toc-num">11</span>
-            <span>Family Registration <em>(₹5,000/person)</em></span>
+            <span class="toc-label">Family Registration Form</span>
+            <span class="toc-meta">Register</span>
           </a>
           <a href="#guidelines" class="toc-item">
             <span class="toc-num">12</span>
-            <span>Yatra Guidelines <em>(Do&rsquo;s &amp; Don&rsquo;ts)</em></span>
+            <span class="toc-label">Yatra Guidelines (Do&rsquo;s &amp; Don&rsquo;ts)</span>
+            <span class="toc-meta">Etiquette</span>
           </a>
           <a href="#contacts" class="toc-item">
             <span class="toc-num">13</span>
-            <span>Important Contacts &amp; Seva Teams</span>
+            <span class="toc-label">Important Contacts &amp; Seva Teams</span>
+            <span class="toc-meta">Helpdesk</span>
           </a>
         </nav>
 
         <blockquote class="scripture-quote reveal">
           <p>
-            &ldquo;There is no sacred hill equal to Venkaṭācala in the past, present, or future;
+            &ldquo;There is no sacred hill equal to Venkatachala in the past, present, or future;
             simply taking shelter of the Lord of Tirumala grants supreme peace and devotion.&rdquo;
           </p>
-          <footer>&mdash; Skanda Purāṇa (Venkaṭācala Māhātmya)</footer>
+          <footer>&mdash; Skanda Purana (Venkatachala Mahatmya)</footer>
         </blockquote>
       </div>
     </section>
@@ -317,7 +269,7 @@
     <!-- ==================================================================== -->
     <!-- 01: OUR SPIRITUAL GUIDES                                             -->
     <!-- ==================================================================== -->
-    <section class="section section-sandalwood section-guides" id="guides">
+    <section class="section section-sandalwood" id="guides">
       <div class="container">
         <div class="section-header reveal">
           <p class="section-kicker">01 &bull; Under Whose Blessings &amp; Guidance</p>
@@ -335,24 +287,7 @@
         </div>
 
         <div class="guides-grid" id="guides-grid">
-          <article class="guide-card reveal">
-            <div class="guide-portrait-ring">
-              <img src="assets/images/guide-amshu.png" alt="HG Amshu Prabhu" loading="lazy" />
-            </div>
-            <h3>HG Amshu Prabhu</h3>
-          </article>
-          <article class="guide-card reveal">
-            <div class="guide-portrait-ring">
-              <img src="assets/images/guide-kadamba-kanan.png" alt="HG Kadamba Kanan Prabhu" loading="lazy" />
-            </div>
-            <h3>HG Kadamba Kanan Prabhu</h3>
-          </article>
-          <article class="guide-card reveal">
-            <div class="guide-portrait-ring">
-              <img src="assets/images/guide-subal-priya.png" alt="HG Subal Priya Prabhu" loading="lazy" />
-            </div>
-            <h3>HG Subal Priya Prabhu</h3>
-          </article>
+          <!-- Populated cleanly by app.js from config.js -->
         </div>
 
         <blockquote class="gratitude-card reveal">
@@ -361,7 +296,7 @@
             whose compassion, wisdom, and tireless service make this sacred pilgrimage a
             transformative journey for all of us. Their presence is our greatest blessing.&rdquo;
           </p>
-          <footer>&mdash; GGD VOICE Alumni Yatra Department &bull; <em>A Divine Yatra with our GGD Voice Family</em></footer>
+          <footer>&mdash; GGD VOICE Alumni Yatra Department</footer>
         </blockquote>
       </div>
     </section>
@@ -381,12 +316,10 @@
           </div>
           <p class="section-lead">
             Planned at a comfortable, family-friendly pace for elders, spouses, and children &mdash;
-            covering all 7 sacred temples from our official announcement with daily Krishna Prasadam
-            and joyful alumni sanga.
+            covering all 7 revered temples with daily Krishna Prasadam and joyful alumni sanga.
           </p>
         </div>
 
-        <!-- Day Filter Tabs -->
         <div class="day-filter-bar reveal" role="tablist" aria-label="Filter itinerary by day">
           <button type="button" class="day-tab is-active" data-day-filter="all" role="tab" aria-selected="true">
             All 6 Days
@@ -412,7 +345,6 @@
         </div>
 
         <div class="timeline" id="itinerary-list">
-          <!-- Day 1 -->
           <article class="timeline-card reveal" data-day="1">
             <div class="timeline-marker">
               <span class="day-num">Day 1</span>
@@ -438,12 +370,11 @@
               <p class="outstation-note">
                 <strong>Outstation Alumni:</strong> Joining from another city? Choose
                 <em>&ldquo;Meeting Directly at Tirupati&rdquo;</em> in the registration form to
-                join the family group on Day 2 morning.
+                join the group on Day 2 morning.
               </p>
             </div>
           </article>
 
-          <!-- Day 2 -->
           <article class="timeline-card reveal" data-day="2">
             <div class="timeline-marker">
               <span class="day-num">Day 2</span>
@@ -465,16 +396,15 @@
                 </li>
                 <li>
                   <strong>Evening:</strong> Sacred darshan of
-                  <a href="#place-padmavathi" class="inline-temple-link">Sri Padmavathi Ammavari Temple (Tiruchanur)</a>
+                  <a href="#place-padmavathi" class="inline-temple-link">Sri Padmavathi Ammavari (Tiruchanur)</a>
                   and
-                  <a href="#place-govindaraja" class="inline-temple-link">Sri Govindaraja Swamy Temple (Tirupati)</a>.
+                  <a href="#place-govindaraja" class="inline-temple-link">Sri Govindaraja Swamy (Tirupati)</a>.
                   Dinner prasadam &amp; overnight stay in Tirupati.
                 </li>
               </ul>
             </div>
           </article>
 
-          <!-- Day 3 -->
           <article class="timeline-card is-highlight reveal" data-day="3">
             <div class="timeline-marker">
               <span class="day-num">Day 3</span>
@@ -505,7 +435,6 @@
             </div>
           </article>
 
-          <!-- Day 4 -->
           <article class="timeline-card reveal" data-day="4">
             <div class="timeline-marker">
               <span class="day-num">Day 4</span>
@@ -539,7 +468,6 @@
             </div>
           </article>
 
-          <!-- Day 5 -->
           <article class="timeline-card reveal" data-day="5">
             <div class="timeline-marker">
               <span class="day-num">Day 5</span>
@@ -565,7 +493,6 @@
             </div>
           </article>
 
-          <!-- Day 6 -->
           <article class="timeline-card reveal" data-day="6">
             <div class="timeline-marker">
               <span class="day-num">Day 6</span>
@@ -596,7 +523,7 @@
     </section>
 
     <!-- ==================================================================== -->
-    <!-- 03–05: SACRED TIRUPATI TEMPLES (EACH PLACE WITH PHOTO & SHORT INFO)  -->
+    <!-- 03–05: SACRED TIRUPATI TEMPLES (UNOBSTRUCTED PHOTOS + SHORT INFO)    -->
     <!-- ==================================================================== -->
     <section class="section section-sandalwood" id="tirupati-temples">
       <div class="container">
@@ -615,7 +542,7 @@
         </div>
 
         <div class="chapters-stack">
-          <!-- Chapter 03: Sri Venkateswara Swamy (Tirumala) -->
+          <!-- Chapter 03: Sri Venkateswara Swamy -->
           <article class="place-chapter reveal" id="place-venkateswara">
             <div class="place-photo-wrap">
               <img
@@ -623,27 +550,28 @@
                 alt="Sri Venkateswara Swamy Temple at Tirumala showing the white Mahadwaram Gopuram and golden Ananda Nilayam Vimana"
                 loading="lazy"
               />
-              <span class="place-photo-badge">Chapter 03 &bull; Day 3 Morning</span>
             </div>
             <div class="place-body">
-              <p class="place-location">Tirumala Hills (Saptagiri) &bull; Andhra Pradesh</p>
+              <div class="place-kicker-row">
+                <span class="place-chapter-pill">Chapter 03 &bull; Day 3 Morning</span>
+                <span class="place-location">Tirumala Hills &bull; Andhra Pradesh</span>
+              </div>
               <h3>Sri Venkateswara Swamy</h3>
-              <p class="place-subtitle">Bhūloka Vaikuṇṭha &mdash; Lord of the Seven Hills</p>
+              <p class="place-subtitle">Bhuloka Vaikuntha &mdash; Lord of the Seven Hills</p>
               <p class="place-overview">
                 Perched atop the serene Seven Hills of Seshachalam, Tirumala is celebrated across
-                Vedic scriptures as Vaikuṇṭha manifested on earth. Beneath the gleaming gold-plated
+                Vedic scriptures as Vaikuntha manifested on earth. Beneath the gleaming gold-plated
                 <em>Ananda Nilayam</em> Vimana stands the self-manifested Deity of Lord
-                Venkateswara (Balaji), granting darshan to millions of seekers from every corner of
-                the world.
+                Venkateswara (Balaji), granting darshan to devotees from every corner of the world.
               </p>
               <div class="story-box">
                 <h4>Sacred Significance &amp; Pastime</h4>
                 <p>
-                  Described in the Purāṇas as the compassionate refuge for souls in Kali-Yuga,
+                  Described in the Puranas as the compassionate refuge for souls in Kali-Yuga,
                   Tirumala was deeply revered by <strong>Sri Ramanujacharya</strong> (who organized
                   its temple worship) and personally visited by <strong>Sri Chaitanya
                   Mahaprabhu</strong> during His South India pilgrimage. Our group has planned a
-                  morning ₹300 Special Entry Darshan followed by the famous Tirupati Laddu Prasadam.
+                  morning ₹300 Special Entry Darshan followed by Tirupati Laddu Prasadam.
                 </p>
               </div>
               <div class="place-chips">
@@ -654,7 +582,7 @@
             </div>
           </article>
 
-          <!-- Chapter 04: Sri Padmavathi Ammavari (Tiruchanur) -->
+          <!-- Chapter 04: Sri Padmavathi Ammavari -->
           <article class="place-chapter is-reversed reveal" id="place-padmavathi">
             <div class="place-photo-wrap">
               <img
@@ -662,10 +590,12 @@
                 alt="White sculpted Rajagopuram with golden kalasams of Sri Padmavathi Ammavari Temple at Tiruchanur"
                 loading="lazy"
               />
-              <span class="place-photo-badge">Chapter 04 &bull; Day 2 Evening</span>
             </div>
             <div class="place-body">
-              <p class="place-location">Tiruchanur (Alamelu Mangapuram) &bull; 5 km from Tirupati</p>
+              <div class="place-kicker-row">
+                <span class="place-chapter-pill">Chapter 04 &bull; Day 2 Evening</span>
+                <span class="place-location">Tiruchanur &bull; 5 km from Tirupati</span>
+              </div>
               <h3>Sri Padmavathi Ammavari</h3>
               <p class="place-subtitle">Alamelu Mangapuram &mdash; The Abode of Divine Compassion</p>
               <p class="place-overview">
@@ -692,7 +622,7 @@
             </div>
           </article>
 
-          <!-- Chapter 05: Sri Govindaraja Swamy (Tirupati) -->
+          <!-- Chapter 05: Sri Govindaraja Swamy -->
           <article class="place-chapter reveal" id="place-govindaraja">
             <div class="place-photo-wrap">
               <img
@@ -700,10 +630,12 @@
                 alt="Towering ivory-white sculpted Rajagopuram of Sri Govindaraja Swamy Temple in Tirupati"
                 loading="lazy"
               />
-              <span class="place-photo-badge">Chapter 05 &bull; Day 2 Evening</span>
             </div>
             <div class="place-body">
-              <p class="place-location">Heart of Tirupati &bull; Historic 12th-Century Temple</p>
+              <div class="place-kicker-row">
+                <span class="place-chapter-pill">Chapter 05 &bull; Day 2 Evening</span>
+                <span class="place-location">Central Tirupati &bull; 12th Century</span>
+              </div>
               <h3>Sri Govindaraja Swamy</h3>
               <p class="place-subtitle">The Ancient Abode Consecrated by Sri Ramanujacharya</p>
               <p class="place-overview">
@@ -734,7 +666,7 @@
     </section>
 
     <!-- ==================================================================== -->
-    <!-- 06–09: SACRED KANCHIPURAM TEMPLES (EACH PLACE WITH PHOTO & INFO)     -->
+    <!-- 06–09: SACRED KANCHIPURAM TEMPLES (UNOBSTRUCTED PHOTOS + SHORT INFO) -->
     <!-- ==================================================================== -->
     <section class="section section-parchment" id="kanchipuram-temples">
       <div class="container">
@@ -762,10 +694,12 @@
                 alt="Towering white-and-granite Rajagopuram and golden mandapam of Varadaraja Perumal Temple in Kanchipuram"
                 loading="lazy"
               />
-              <span class="place-photo-badge">Chapter 06 &bull; Day 4 Morning</span>
             </div>
             <div class="place-body">
-              <p class="place-location">Kanchipuram (Vishnu Kanchi) &bull; Divya Desam</p>
+              <div class="place-kicker-row">
+                <span class="place-chapter-pill">Chapter 06 &bull; Day 4 Morning</span>
+                <span class="place-location">Kanchipuram &bull; Divya Desam</span>
+              </div>
               <h3>Varadaraja Perumal Temple</h3>
               <p class="place-subtitle">Hastigiri &mdash; The Boon-Giving Lord of Kanchipuram</p>
               <p class="place-overview">
@@ -778,7 +712,7 @@
                 <h4>Lord Brahma&rsquo;s Sacrifice &amp; Sri Ramanujacharya</h4>
                 <p>
                   Tradition records that Lord Varadaraja manifested from the sacred fire of Lord
-                  Brahma&rsquo;s <em>Ashvamedha Yajña</em>. Here, <strong>Sri Ramanujacharya</strong>
+                  Brahma&rsquo;s <em>Ashvamedha Yajna</em>. Here, <strong>Sri Ramanujacharya</strong>
                   served Lord Varadaraja daily by bringing fresh water from the sacred well, and
                   the temple&rsquo;s <em>Anantasaras</em> tank preserves the revered heritage of
                   Lord Athi Varadar.
@@ -800,10 +734,12 @@
                 alt="8th-century golden sandstone Pallava architecture of Kailasanathar Temple in Kanchipuram"
                 loading="lazy"
               />
-              <span class="place-photo-badge">Chapter 07 &bull; Day 4 Morning</span>
             </div>
             <div class="place-body">
-              <p class="place-location">Kanchipuram &bull; c. 700 CE Pallava Heritage</p>
+              <div class="place-kicker-row">
+                <span class="place-chapter-pill">Chapter 07 &bull; Day 4 Morning</span>
+                <span class="place-location">Kanchipuram &bull; c. 700 CE Pallava</span>
+              </div>
               <h3>Kailasanathar Temple</h3>
               <p class="place-subtitle">The 8th-Century Sandstone Jewel of Dravidian Art</p>
               <p class="place-overview">
@@ -837,20 +773,22 @@
                 alt="Sri Kamakshi Amman Temple in Kanchipuram with sacred temple tank, stone mandapam, and gleaming golden Vimana"
                 loading="lazy"
               />
-              <span class="place-photo-badge">Chapter 08 &bull; Day 4 Evening</span>
             </div>
             <div class="place-body">
-              <p class="place-location">Central Kanchipuram &bull; Ancient Shakti Peetha</p>
+              <div class="place-kicker-row">
+                <span class="place-chapter-pill">Chapter 08 &bull; Day 4 Evening</span>
+                <span class="place-location">Central Kanchipuram &bull; Shakti Peetha</span>
+              </div>
               <h3>Sri Kamakshi Amman Temple</h3>
               <p class="place-subtitle">The Sacred Shakti Peetha &amp; Gleaming Golden Vimana</p>
               <p class="place-overview">
                 Standing at the spiritual heart of Kanchipuram, Sri Kamakshi Amman Temple is one
                 of India&rsquo;s most celebrated Shakti Peethas. Framed by a tranquil temple tank
                 and crowned by a resplendent gold-plated Vimana, the temple is especially serene
-                during the evening lamp-lit darshan.
+                during evening lamp-lit darshan.
               </p>
               <div class="story-box">
-                <h4>Kāma-Akṣī &mdash; Eyes of Compassion &amp; Grace</h4>
+                <h4>Kama-Akshi &mdash; Eyes of Compassion &amp; Grace</h4>
                 <p>
                   The name <em>Kamakshi</em> signifies Goddess Saraswati (<em>Ka</em>) and Goddess
                   Lakshmi (<em>Ma</em>) as Her two compassionate eyes. Seated gracefully in
@@ -874,10 +812,12 @@
                 alt="The sacred 3,500-year-old Mango Tree courtyard inside Ekambareswarar Temple in Kanchipuram"
                 loading="lazy"
               />
-              <span class="place-photo-badge">Chapter 09 &bull; Day 4 Evening</span>
             </div>
             <div class="place-body">
-              <p class="place-location">Kanchipuram &bull; Pancha Bhoota Sthalam (Earth)</p>
+              <div class="place-kicker-row">
+                <span class="place-chapter-pill">Chapter 09 &bull; Day 4 Evening</span>
+                <span class="place-location">Kanchipuram &bull; Pancha Bhoota Sthalam</span>
+              </div>
               <h3>Ekambareswarar Temple</h3>
               <p class="place-subtitle">The 3,500-Year-Old Sacred Mango Tree &amp; Grand Rajagopuram</p>
               <p class="place-overview">
@@ -905,7 +845,7 @@
           </article>
         </div>
 
-        <!-- Optional Nearby Devotional Stops Strip -->
+        <!-- Optional Nearby Stops -->
         <div class="nearby-strip reveal">
           <div class="nearby-strip-head">
             <span class="nearby-pill">Optional &amp; Time-Permitting Stops</span>
@@ -935,7 +875,7 @@
     <section class="section section-sandalwood" id="dates">
       <div class="container">
         <div class="section-header reveal">
-          <p class="section-kicker">10 &bull; Registrations Started! Hurry Up!</p>
+          <p class="section-kicker">10 &bull; Registrations Open &bull; Limited ~100 Seats</p>
           <h2 class="section-title">Advance Fee, Deadlines &amp; Inclusions</h2>
           <div class="sacred-divider" aria-hidden="true">
             <span></span>
@@ -949,7 +889,6 @@
           </p>
         </div>
 
-        <!-- Poster Offer & Advance Highlight Banner -->
         <div class="poster-offer-banner reveal">
           <div class="offer-col">
             <span class="offer-tag">Registration Advance</span>
@@ -961,7 +900,7 @@
             </p>
           </div>
           <div class="offer-divider" aria-hidden="true"></div>
-          <div class="offer-col offer-col-gift">
+          <div class="offer-col">
             <span class="offer-tag offer-tag-gold">Special Early-Bird Gift</span>
             <p class="offer-big">First 10 Families</p>
             <p>
@@ -978,12 +917,11 @@
           </div>
         </div>
 
-        <!-- 4 Critical Milestones -->
         <div class="milestones-grid">
           <div class="milestone-card is-active reveal">
             <span class="milestone-step">Step 1 &bull; Open Now</span>
             <p class="milestone-date">By Dec 10, 2026</p>
-            <h3>Data Freeze &amp; Advance</h3>
+            <h3>Aadhaar &amp; Advance</h3>
             <p>
               Submit Full Name (as per Aadhaar), Age, Gender, Aadhaar Number, Mobile &amp; ₹5,000/-
               advance per person for all ~100 yatris.
@@ -993,7 +931,7 @@
           <div class="milestone-card reveal">
             <span class="milestone-step">Step 2</span>
             <p class="milestone-date">Dec 18–24, 2026</p>
-            <h3>TTD Darshan &amp; Rooms</h3>
+            <h3>TTD Darshan Quota</h3>
             <p>
               Seva coordinators book ₹300 Special Entry Darshan slots at 10:00 AM sharp across
               coordinated batches as March 2027 quota opens.
@@ -1003,7 +941,7 @@
           <div class="milestone-card reveal">
             <span class="milestone-step">Step 3</span>
             <p class="milestone-date">Dec 30 &amp; Jan 3</p>
-            <h3>IRCTC Bulk Train Booking</h3>
+            <h3>IRCTC Bulk Train</h3>
             <p>
               60-day railway window opens Dec 30 (outbound Feb 28) and Jan 3 (return Mar 4) for
               all devotees traveling together from Pune.
@@ -1013,7 +951,7 @@
           <div class="milestone-card reveal">
             <span class="milestone-step">Step 4</span>
             <p class="milestone-date">January 2027</p>
-            <h3>Buses, Hotels &amp; Final Fee</h3>
+            <h3>Hotels &amp; Final Fee</h3>
             <p>
               Luxury buses, Tirupati &amp; Kanchipuram hotels, and pure sattvic catering lock in,
               and final balance contribution is announced.
@@ -1021,7 +959,6 @@
           </div>
         </div>
 
-        <!-- Planned Group Inclusions -->
         <div class="inclusions-strip reveal">
           <h3 class="sub-heading">Planned Group Arrangements (Covered in Yatra Contribution)</h3>
           <ul class="check-list check-list-two-col">
@@ -1055,26 +992,25 @@
     </section>
 
     <!-- ==================================================================== -->
-    <!-- 11: MULTI-MEMBER FAMILY REGISTRATION FORM (₹5,000 ADVANCE/PERSON)    -->
+    <!-- 11: MULTI-MEMBER FAMILY REGISTRATION FORM                            -->
     <!-- ==================================================================== -->
-    <section class="section section-parchment section-register" id="register">
+    <section class="section section-parchment" id="register">
       <div class="container">
         <div class="section-header reveal">
-          <p class="section-kicker">11 &bull; Registrations Started &bull; First 10 Families Get a Special Gift</p>
-          <h2 class="section-title">Register Your Family for GGD Yatra 2027</h2>
+          <p class="section-kicker">11 &bull; Registrations Open &bull; First 10 Families Get a Special Gift</p>
+          <h2 class="section-title">Register Your Family</h2>
           <div class="sacred-divider" aria-hidden="true">
             <span></span>
             <img src="assets/images/icon-lotus.png" alt="" class="divider-lotus" />
             <span></span>
           </div>
           <p class="section-lead">
-            Register yourself and your family members together in one form. Keep everyone&rsquo;s
+            Register yourself and your family members together in one submission. Keep everyone&rsquo;s
             Aadhaar card handy so names and numbers match TTD &amp; IRCTC records exactly.
           </p>
         </div>
 
         <div class="register-shell reveal">
-          <!-- Subtle Coordinator Preview Notice (only shown if Google Sheet URL is empty in config.js) -->
           <div class="preview-mode-banner" id="preview-mode-banner" hidden>
             <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
               <path
@@ -1093,7 +1029,7 @@
           <div class="register-card-header">
             <div>
               <h3>Yatri Registration Form</h3>
-              <p>28th Feb – 5th Mar 2027 &bull; Tirupati &amp; Kanchipuram Yatra</p>
+              <p>28th Feb – 5th Mar 2027 &bull; Tirupati Kanchipuram Yatra</p>
             </div>
             <div class="header-pills-right">
               <div class="member-counter-pill" id="member-counter-pill">
@@ -1146,7 +1082,7 @@
                 </div>
               </div>
 
-              <div class="form-field">
+              <div class="form-field" style="margin-top: 0.95rem;">
                 <span class="field-label">Travel Mode <span class="req">*</span></span>
                 <div class="travel-mode-grid" role="radiogroup" aria-label="Travel mode">
                   <label class="choice-card">
@@ -1204,9 +1140,7 @@
                 </p>
               </div>
 
-              <div id="members-container" class="members-container">
-                <!-- Dynamic member cards rendered by app.js -->
-              </div>
+              <div id="members-container" class="members-container"></div>
 
               <div class="add-member-row">
                 <button type="button" id="add-member-btn" class="btn btn-outline-maroon">
@@ -1305,7 +1239,6 @@
               </div>
             </fieldset>
 
-            <!-- Confirmation & Submit -->
             <div class="form-submit-block">
               <label class="confirm-checkbox">
                 <input type="checkbox" id="aadhaar-confirm" required />
@@ -1340,8 +1273,7 @@
             <p class="receipt-kicker">Hare Krishna! Registration Recorded</p>
             <h3 class="receipt-title">Thank You for Registering</h3>
             <p class="receipt-subtitle" id="receipt-mode-msg">
-              Your family&rsquo;s yatri details have been recorded for the GGD Yatra 2027 master
-              list.
+              Your family&rsquo;s yatri details have been recorded for the GGD Yatra 2027 master list.
             </p>
 
             <div class="receipt-meta-bar receipt-meta-four">
@@ -1400,12 +1332,12 @@
     </section>
 
     <!-- ==================================================================== -->
-    <!-- 12: YATRA GUIDELINES — DO'S & DON'TS (LIKE 2026 BADRINATH SITE)      -->
+    <!-- 12: YATRA GUIDELINES — DO'S & DON'TS                                 -->
     <!-- ==================================================================== -->
     <section class="section section-sandalwood" id="guidelines">
       <div class="container">
         <div class="section-header reveal">
-          <p class="section-kicker">12 &bull; Dhām Etiquette &amp; Group Harmony</p>
+          <p class="section-kicker">12 &bull; Dham Etiquette &amp; Group Harmony</p>
           <h2 class="section-title">Yatra Guidelines &mdash; Do&rsquo;s &amp; Don&rsquo;ts</h2>
           <div class="sacred-divider" aria-hidden="true">
             <span></span>
@@ -1419,7 +1351,6 @@
         </div>
 
         <div class="dos-donts-grid">
-          <!-- Please DO -->
           <div class="guide-box guide-box-do reveal">
             <div class="guide-box-head">
               <span class="guide-symbol" aria-hidden="true">✓</span>
@@ -1431,9 +1362,9 @@
                 for TTD ₹300 Special Entry Darshan and IRCTC train boarding.
               </li>
               <li>
-                <strong>Wear Traditional Dhām Attire:</strong> TTD strictly requires
-                <em>Dhoti &amp; Kurta/Shirt</em> or <em>Kurta-Pyjama</em> for Prabhujīs, and
-                <em>Saree</em> or <em>Salwar Kameez with Dupatta</em> for Mātājīs.
+                <strong>Wear Traditional Dham Attire:</strong> TTD strictly requires
+                <em>Dhoti &amp; Kurta/Shirt</em> or <em>Kurta-Pyjama</em> for Prabhujis, and
+                <em>Saree</em> or <em>Salwar Kameez with Dupatta</em> for Matajis.
               </li>
               <li>
                 <strong>Respect Group Punctuality:</strong> Just 5 minutes of delay across 100
@@ -1442,7 +1373,7 @@
               </li>
               <li>
                 <strong>Greet Warmly &amp; Respectfully:</strong> Address fellow pilgrims as
-                <em>Prabhujī / Mātājī</em> and exchange joyful greetings of
+                <em>Prabhuji / Mataji</em> and exchange joyful greetings of
                 <em>&ldquo;Hare Krishna&rdquo;</em> or <em>&ldquo;Haribol&rdquo;</em>.
               </li>
               <li>
@@ -1462,7 +1393,6 @@
             </ul>
           </div>
 
-          <!-- Please DO NOT -->
           <div class="guide-box guide-box-dont reveal">
             <div class="guide-box-head">
               <span class="guide-symbol" aria-hidden="true">✗</span>
@@ -1488,7 +1418,7 @@
                 devotional mood.
               </li>
               <li>
-                <strong>Do Not Litter Sacred Dhāms:</strong> Keep Tirumala hills, temple
+                <strong>Do Not Litter Sacred Dhams:</strong> Keep Tirumala hills, temple
                 courtyards, buses, and train coaches spotless &mdash; carry a small cloth bag for
                 waste.
               </li>
@@ -1507,9 +1437,9 @@
     </section>
 
     <!-- ==================================================================== -->
-    <!-- 13: IMPORTANT CONTACTS (MANAGEMENT TEAM)                             -->
+    <!-- 13: IMPORTANT CONTACTS                                               -->
     <!-- ==================================================================== -->
-    <section class="section section-parchment section-contacts" id="contacts">
+    <section class="section section-parchment" id="contacts">
       <div class="container">
         <div class="section-header reveal">
           <p class="section-kicker">13 &bull; For Any Assistance &amp; Coordination</p>
@@ -1521,17 +1451,15 @@
           </div>
           <p class="section-lead">
             Reach out to our Management Team for registration, ₹5,000 advance payment, family
-            travel, or seva coordination. Tap any number to call directly from your mobile device.
+            travel, or seva coordination. Tap any number to call directly from your phone.
           </p>
         </div>
 
-        <div class="contacts-grid" id="contacts-grid">
-          <!-- Hydrated dynamically from config.js -->
-        </div>
+        <div class="contacts-grid" id="contacts-grid"></div>
 
         <div class="seva-center-cta reveal">
           <button type="button" class="btn btn-outline-maroon" data-open-modal="coordinators">
-            View 4 Organizing Seva Teams &amp; Coordinator Playbook
+            View Organizing Seva Teams &amp; Coordinator Playbook
           </button>
         </div>
       </div>
@@ -1539,24 +1467,26 @@
   </main>
 
   <!-- ====================================================================== -->
-  <!-- CONCLUDING NOTE & FOOTER                                               -->
+  <!-- FOOTER                                                                 -->
   <!-- ====================================================================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <div class="footer-crests">
+        <div class="footer-lockup">
           <span class="footer-crest-circle">
             <img src="assets/images/logo-ggd.jpg" alt="Giri Govardhan Dham" />
           </span>
-          <img src="assets/images/icon-lotus.png" alt="" class="footer-lotus-img" />
+          <div>
+            <h3>GGD Yatra 2027</h3>
+            <span>Giri Govardhan Dham</span>
+          </div>
         </div>
-        <p class="footer-mantra">
-          Sri Venkateswara Swamy ki Jaya! &bull; Sri Padmavathi Ammavari ki Jaya! &bull; Hare Krishna!
-        </p>
-        <h3>GGD Yatra 2027 &mdash; Giri Govardhan Dham</h3>
         <p>
-          Tirupati and Kanchipuram Yatra &mdash; 28th February to 5th March 2027 (Approx.).
-          <em>A Divine Yatra with our GGD Voice Family.</em>
+          Tirupati Kanchipuram Yatra &mdash; 28th February to 5th March 2027 (Approx.).
+          Organized by GGD VOICE Alumni Yatra Department for GGD Alumni and Families.
+        </p>
+        <p class="footer-mantra">
+          Sri Venkateswara Swamy ki Jaya &bull; Sri Padmavathi Ammavari ki Jaya &bull; Hare Krishna
         </p>
       </div>
 
@@ -1564,10 +1494,10 @@
         <h4>Quick Links</h4>
         <a href="#contents">Table of Contents</a>
         <a href="#guides">Our Spiritual Guides</a>
-        <a href="#itinerary">6-Day Tentative Schedule</a>
+        <a href="#itinerary">6-Day Schedule</a>
         <a href="#tirupati-temples">Tirupati Temples</a>
         <a href="#kanchipuram-temples">Kanchipuram Temples</a>
-        <a href="#register">Register Your Family</a>
+        <a href="#register">Family Registration</a>
       </div>
 
       <div class="footer-actions">
@@ -1581,7 +1511,7 @@
             rel="noopener noreferrer"
             class="btn btn-gold btn-sm"
           >
-            Join Yatra WhatsApp Group
+            Join WhatsApp Group
           </a>
           <button type="button" class="btn btn-outline-light btn-sm" data-open-modal="poster">
             Official Poster
@@ -1592,12 +1522,9 @@
 
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
+        <p>GGD VOICE Alumni Yatra Department &bull; Temple photos: Wikimedia Commons (CC BY-SA)</p>
         <p>
-          Organized by GGD VOICE Alumni Yatra Department &bull; Giri Govardhan Dham &nbsp;&bull;&nbsp;
-          Temple photos: Wikimedia Commons (CC BY-SA)
-        </p>
-        <p>
-          Dates &amp; timings tentative subject to TTD &amp; IRCTC quota release. &nbsp;&bull;&nbsp;
+          Dates tentative subject to TTD &amp; IRCTC quotas &nbsp;&bull;&nbsp;
           <a href="#top" class="back-top-link">Back to Top &uarr;</a>
         </p>
       </div>
@@ -1724,7 +1651,7 @@
     </div>
   </div>
 
-  <script src="config.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="config.js?v=10"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

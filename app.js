@@ -12,6 +12,47 @@
   let lastSubmission = null;
 
   /* ------------------------------------------------------------------------
+     0. DARSHAN CURTAIN OPENING EFFECT
+     ------------------------------------------------------------------------ */
+  function initDarshanIntro() {
+    const curtain = document.getElementById("darshan-curtain");
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const directHashJump = Boolean(window.location.hash && window.location.hash !== "#top");
+
+    const finishImmediately = () => {
+      document.body.classList.remove("has-intro");
+      document.body.classList.add("is-revealed");
+      if (curtain) curtain.classList.add("is-done");
+    };
+
+    if (!curtain || reducedMotion || directHashJump) {
+      finishImmediately();
+      return;
+    }
+
+    let opened = false;
+    const triggerOpen = () => {
+      if (opened) return;
+      opened = true;
+      curtain.classList.add("is-opening");
+      document.body.classList.add("is-revealed");
+      setTimeout(() => {
+        curtain.classList.add("is-done");
+        document.body.classList.remove("has-intro");
+      }, 980);
+    };
+
+    // Part the sanctum curtains automatically after a brief devotional lotus bloom
+    const timer = setTimeout(triggerOpen, 900);
+
+    // Allow tapping anywhere to open immediately
+    curtain.addEventListener("click", () => {
+      clearTimeout(timer);
+      triggerOpen();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      1. HYDRATE CONFIG VALUES
      ------------------------------------------------------------------------ */
   function hydrateFromConfig() {
@@ -70,20 +111,25 @@
     if (!grid || !Array.isArray(CFG.spiritualGuides) || CFG.spiritualGuides.length === 0) return;
 
     grid.innerHTML = CFG.spiritualGuides
-      .map(
-        (guide) => `
+      .map((guide) => {
+        const zoomClass = guide.image && guide.image.includes("kadamba") ? "is-zoom-match" : "";
+        return `
           <article class="guide-card reveal">
             <div class="guide-portrait-ring">
-              <img
-                src="${escapeAttr(guide.image)}"
-                alt="${escapeAttr(guide.name)}"
-                loading="lazy"
-              />
+              <div class="guide-portrait-inner">
+                <img
+                  src="${escapeAttr(guide.image)}"
+                  alt="${escapeAttr(guide.name)}"
+                  class="${zoomClass}"
+                  loading="lazy"
+                />
+              </div>
             </div>
             <h3>${escapeHtml(guide.name)}</h3>
+            <span class="guide-role">Spiritual Guide &bull; GGD VOICE</span>
           </article>
-        `
-      )
+        `;
+      })
       .join("");
   }
 
@@ -167,20 +213,16 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. TOP READING PROGRESS BAR & HEADER SCROLL STATE
+     2. FLOATING SCROLLED NAV VISIBILITY (APPEARS CLEANLY AFTER COVER HERO)
      ------------------------------------------------------------------------ */
   function initScrollChrome() {
-    const header = document.getElementById("site-header");
-    const progress = document.getElementById("reading-progress");
+    const floatingNav = document.getElementById("floating-nav");
 
     const update = () => {
       const scrollY = window.scrollY || 0;
-      if (header) header.classList.toggle("is-scrolled", scrollY > 12);
-
-      if (progress) {
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
-        progress.style.width = `${pct.toFixed(1)}%`;
+      const threshold = Math.max(320, window.innerHeight * 0.72);
+      if (floatingNav) {
+        floatingNav.classList.toggle("is-visible", scrollY > threshold);
       }
     };
 
@@ -500,20 +542,20 @@
         ${isFirst ? "" : '<button type="button" class="remove-member-btn">Remove</button>'}
       </div>
 
-      <div class="field-grid three-col">
-        <div class="form-field">
-          <label for="m-name-${uid}">Full Name (As Per Aadhaar) <span class="req">*</span></label>
-          <input
-            type="text"
-            id="m-name-${uid}"
-            data-field="fullName"
-            placeholder="Exact name printed on Aadhaar"
-            autocomplete="name"
-            required
-          />
-          <span class="field-error" data-err="fullName"></span>
-        </div>
+      <div class="form-field">
+        <label for="m-name-${uid}">Full Name (As Per Aadhaar) <span class="req">*</span></label>
+        <input
+          type="text"
+          id="m-name-${uid}"
+          data-field="fullName"
+          placeholder="Enter full name exactly as printed on Aadhaar card"
+          autocomplete="name"
+          required
+        />
+        <span class="field-error" data-err="fullName"></span>
+      </div>
 
+      <div class="field-grid two-col" style="margin-top: 0.9rem;">
         <div class="form-field">
           <label for="m-age-${uid}">Age <span class="req">*</span></label>
           <input
@@ -523,7 +565,7 @@
             min="1"
             max="105"
             inputmode="numeric"
-            placeholder="Yrs"
+            placeholder="Age in years"
             required
           />
           <span class="field-error" data-err="age"></span>
@@ -532,7 +574,7 @@
         <div class="form-field">
           <label for="m-gender-${uid}">Gender <span class="req">*</span></label>
           <select id="m-gender-${uid}" data-field="gender" required>
-            <option value="">Select</option>
+            <option value="">Select gender</option>
             <option value="Male">Male</option>
             <option value="Female">Female</option>
             <option value="Other">Other</option>
@@ -1061,6 +1103,7 @@
      BOOT
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
+    initDarshanIntro();
     hydrateFromConfig();
     initScrollChrome();
     initCountdown();
